@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nakts misija · apkalpes anketa</title>
+<style>
+  body { font: 16px/1.5 Georgia, serif; background: #101a2b; color: #eef2f8; margin: 0; padding: 28px 16px; }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0; } .lead { color: #a9b6cc; margin: 4px 0 18px; }
+  .bar { display: flex; gap: 8px; margin-bottom: 18px; } .bar span { flex: 1; height: 6px; border-radius: 9px; background: #2a3a57; } .bar span.on { background: #f0c35a; }
+  .step { display: none; background: #18253b; border: 1px solid #2f4266; border-radius: 14px; padding: 22px; } .step.on { display: block; }
+  .q { margin: 0 0 6px; font-weight: 700; } .hint { color: #a9b6cc; font-size: 14px; margin: 0 0 8px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; } .one { margin-bottom: 16px; }
+  input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px; border-radius: 8px; border: 1px solid #47608f; background: #0f1828; color: inherit; font: 16px system-ui, sans-serif; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; } .chips button { padding: 8px 14px; border-radius: 99px; border: 1px solid #47608f; background: transparent; color: inherit; font: 15px system-ui, sans-serif; cursor: pointer; } .chips button[aria-pressed=true] { background: #f0c35a; color: #101a2b; border-color: #f0c35a; }
+  .nav { display: flex; justify-content: space-between; margin-top: 8px; } .nav button { padding: 10px 18px; border-radius: 8px; border: 0; font: 700 16px system-ui, sans-serif; cursor: pointer; background: #f0c35a; color: #101a2b; } .nav button.ghost { background: transparent; color: #a9b6cc; border: 1px solid #47608f; }
+  .err { color: #ff9c8a; min-height: 1.4em; font: 600 15px system-ui, sans-serif; }
+  table { border-collapse: collapse; width: 100%; font: 15px system-ui, sans-serif; } td { padding: 6px 8px; border-bottom: 1px solid #2f4266; } td:first-child { color: #a9b6cc; width: 40%; }
+  .code { font: 700 22px ui-monospace, monospace; color: #f0c35a; }
+  small { color: #8494ad; font: 13px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Nakts misija “Meklējam Orbītu”</h1>
+  <p class="lead">Sestdien, 20.03.2027, plkst. 23:00. Apkalpes anketa, 3 soļi.</p>
+  <div class="bar"><span class="on"></span><span></span><span></span></div>
+
+  <div class="step on" data-step="1">
+    <div class="row">
+      <div><p class="q">Uz kuru adresi sūtīt karti?</p><input id="contact" type="text" inputmode="email" placeholder="vards@piemers.example"></div>
+      <div><p class="q">Cik jūs būsiet?</p><select id="crew"><option value="">izvēlies…</option><option>divi</option><option>trīs</option><option>četri</option><option>pieci</option></select></div>
+    </div>
+    <div class="one"><p class="q">Kā sauc jūsu apkalpi?</p><p class="hint">Tas pats nosaukums, ar ko pieteicāties hakatonam.</p><input id="crewname" type="text"></div>
+    <p class="err" id="e1"></p>
+    <div class="nav"><span></span><button type="button" data-next="2">Tālāk →</button></div>
+  </div>
+
+  <div class="step" data-step="2">
+    <div class="one"><p class="q">Kas uzņemas vadību tumsā?</p><p class="hint">Segvārds, ne īstais vārds.</p><input id="lead" type="text"></div>
+    <div class="one"><p class="q">Ko ēdīsiet pusnaktī?</p>
+      <div class="chips" id="menu"><button type="button" aria-pressed="false">Viss der</button><button type="button" aria-pressed="false">Bez gaļas un piena (vegāni)</button><button type="button" aria-pressed="false">Bez glutēna</button></div></div>
+    <div class="one"><p class="q">T-kreklu izmēri apkalpei</p><p class="hint">Piemēram: 2 × M, 1 × L. Ja nezini, pajautā komandai.</p><input id="shirts" type="text"></div>
+    <p class="err" id="e2"></p>
+    <div class="nav"><button type="button" class="ghost" data-next="1">← Atpakaļ</button><button type="button" data-next="3">Tālāk →</button></div>
+  </div>
+
+  <div class="step" data-step="3">
+    <p class="q">Pārbaudi un apstiprini</p>
+    <table id="review"></table>
+    <p class="err" id="e3"></p>
+    <div class="nav"><button type="button" class="ghost" data-next="2">← Labot</button><button type="button" id="send">Piesakām apkalpi</button></div>
+  </div>
+
+  <div class="step" data-step="4">
+    <p class="q">Apkalpe pieteikta. Tiekamies tumsā!</p>
+    <p>Misijas kods: <span class="code" id="code"></span></p>
+    <table id="final"></table>
+  </div>
+  <p><small>Mācību materiāls, izdomāts. Šī lapa neko nekur nesūta: dati paliek tavā pārlūkā.</small></p>
+</main>
+<script>
+  function v(id) { return document.getElementById(id).value.trim(); }
+  function menu() { var b = document.querySelector('#menu button[aria-pressed=true]'); return b ? b.textContent : ''; }
+  document.querySelectorAll('#menu button').forEach(function (b) { b.addEventListener('click', function () { document.querySelectorAll('#menu button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true'); }); });
+  function rows() { return [['Apkalpe', v('crewname')], ['Vadītājs', v('lead')], ['Karte uz', v('contact')], ['Cilvēki', v('crew')], ['Pusnakts ēdiens', menu()], ['T-krekli', v('shirts')]]; }
+  function fill(id) { var t = document.getElementById(id); t.textContent = ''; rows().forEach(function (r) { var tr = t.insertRow(); tr.insertCell().textContent = r[0]; tr.insertCell().textContent = r[1]; }); }
+  function check(step) {
+    if (step === 1) { if (v('contact').indexOf('@') < 1) return 'Vajag e-pasta adresi.'; if (!v('crew')) return 'Izvēlies, cik jūs būsiet.'; if (!v('crewname')) return 'Ieraksti apkalpes nosaukumu.'; }
+    if (step === 2) { if (!v('lead')) return 'Kas vada apkalpi?'; if (!menu()) return 'Izvēlies pusnakts ēdienu.'; if (!v('shirts')) return 'Ieraksti T-kreklu izmērus.'; }
+    return '';
+  }
+  function show(n) { document.querySelectorAll('.step').forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-step') === String(n)); }); document.querySelectorAll('.bar span').forEach(function (s, i) { s.classList.toggle('on', i < Math.min(n, 3)); }); if (n === 3) fill('review'); }
+  document.querySelectorAll('[data-next]').forEach(function (b) { b.addEventListener('click', function () { var to = Number(b.getAttribute('data-next')), from = Number(b.closest('.step').getAttribute('data-step')); if (to > from) { var e = check(from); document.getElementById('e' + from).textContent = e; if (e) return; } show(to); }); });
+  document.getElementById('send').addEventListener('click', function () { var h = 0, s = rows().map(function (r) { return r[1]; }).join('|').toLowerCase(); for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) % 9973; } document.getElementById('code').textContent = 'NAKTS-' + ('0000' + h).slice(-4); fill('final'); show(4); });
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Komandas pieteikums · Ventspils Kosmosa hakatons 2027</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; background: #f4f1ea; color: #1b1a17; margin: 0; padding: 32px 16px; }
+  main { max-width: 560px; margin: 0 auto; background: #fff; border: 1px solid #ddd0bb; border-radius: 12px; padding: 28px; }
+  h1 { font-size: 24px; margin: 0 0 4px; } .lead { color: #5b554c; margin: 0 0 20px; }
+  label { display: block; font-weight: 600; margin: 16px 0 6px; }
+  input[type=text], input[type=email], input[type=number], textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #b9ad98; border-radius: 8px; font: inherit; }
+  fieldset { border: 0; padding: 0; margin: 16px 0 0; } legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+  .opt { display: block; font-weight: 400; margin: 4px 0; }
+  button { margin-top: 22px; padding: 12px 20px; border: 0; border-radius: 8px; background: #2f5b4e; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .err { color: #a3371f; font-weight: 600; margin-top: 12px; }
+  #done { display: none; } #done dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; } #done dt { font-weight: 600; }
+  .code { font: 700 22px ui-monospace, monospace; background: #e7f2ec; padding: 8px 12px; border-radius: 8px; display: inline-block; }
+  small { color: #7a7266; }
+</style>
+</head>
+<body>
+<main>
+  <form id="f" novalidate>
+    <h1>Komandas pieteikums</h1>
+    <p class="lead">Ventspils Kosmosa hakatons 2027 · 19.–21.03.2027</p>
+    <label for="team">Komandas nosaukums</label><input id="team" type="text" required>
+    <label for="cap">Kapteiņa segvārds</label><input id="cap" type="text" required>
+    <label for="mail">Kontakta e-pasts</label><input id="mail" type="email" required>
+    <label for="n">Dalībnieku skaits (2–5)</label><input id="n" type="number" min="2" max="5" required>
+    <fieldset><legend>Ēdienkarte komandai</legend>
+      <label class="opt"><input type="radio" name="food" value="parastā"> Parastā</label>
+      <label class="opt"><input type="radio" name="food" value="vegāniskā"> Vegāniskā</label>
+      <label class="opt"><input type="radio" name="food" value="bezglutēna"> Bezglutēna</label>
+    </fieldset>
+    <label for="idea">Ideja vienā teikumā</label><textarea id="idea" rows="3" required></textarea>
+    <label class="opt"><input id="ok" type="checkbox"> Esam izlasījuši hakatona nolikumu</label>
+    <p class="err" id="err" role="alert"></p>
+    <button type="submit">Iesniegt pieteikumu</button>
+  </form>
+  <section id="done">
+    <h1>Pieteikums saņemts</h1>
+    <p>Apstiprinājuma kods: <span class="code" id="code"></span></p>
+    <dl id="sum"></dl>
+  </section>
+  <p><small>Mācību materiāls, izdomāts. Šī lapa neko nekur nesūta: dati paliek tavā pārlūkā.</small></p>
+</main>
+<script>
+  var f = document.getElementById('f');
+  function val(id) { return document.getElementById(id).value.trim(); }
+  function codeFor(parts) { var h = 0, s = parts.join('|').toLowerCase(); for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) % 9973; } return 'ORB-' + ('0000' + h).slice(-4); }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var food = f.querySelector('input[name=food]:checked');
+    var n = Number(val('n'));
+    var err = '';
+    if (!val('team') || !val('cap') || !val('idea')) err = 'Aizpildi visus laukus.';
+    else if (val('mail').indexOf('@') < 1) err = 'E-pasta adrese neizskatās pareiza.';
+    else if (!(n >= 2 && n <= 5)) err = 'Dalībnieku skaitam jābūt no 2 līdz 5.';
+    else if (!food) err = 'Izvēlies ēdienkarti.';
+    else if (!document.getElementById('ok').checked) err = 'Atzīmē, ka nolikums ir izlasīts.';
+    document.getElementById('err').textContent = err;
+    if (err) return;
+    var rows = [['Komanda', val('team')], ['Kapteinis', val('cap')], ['E-pasts', val('mail')], ['Dalībnieki', String(n)], ['Ēdienkarte', food.value], ['Ideja', val('idea')]];
+    var dl = document.getElementById('sum');
+    rows.forEach(function (r) { var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); });
+    document.getElementById('code').textContent = codeFor([val('team'), val('mail'), String(n), food.value]);
+    f.style.display = 'none'; document.getElementById('done').style.display = 'block';
+  });
+</script>
+</body>
+</html>
