@@ -69,7 +69,7 @@ footer { color: var(--faint); font-size: 13px; }
 <ol class="start">
   <li><span>Paņem līdzi <b>savu darba datoru</b> (Windows vai Mac) un lādētāju.</span></li>
   <li><span>Instalē <b>Claude lietotni</b> datorā: <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a>. Atver to un pieslēdzies ar savu VATP Team kontu.</span></li>
-  <li><span>Lejupielādē <b>AI-lab.zip</b> (saite ir e-pastā), izpako un mapi <b>AI-lab</b> pārvelc uz darbvirsmas.</span></li>
+  <li><span>Lejupielādē <a href="https://vatp-bac.github.io/public/ai-lab/AI-lab.zip" target="_blank" rel="noopener"><b>AI-lab.zip</b></a>, izpako un mapi <b>AI-lab</b> pārvelc uz darbvirsmas.</span></li>
   <li><span>Pārbaudi: Claude lietotnē uzraksti “Sveiks!” un saņem atbildi. Sānjoslā jābūt redzamam nosaukumam <b>VATP</b>.</span></li>
   <li><span>Nodarbībā turi šo lapu atvērtu blakus Claude: kopē prompt šeit, ielīmē tur.</span></li>
   <li><span>Kaut kas nesanāk? Atnāc mazliet agrāk, salabosim kopā.</span></li>
@@ -138,10 +138,10 @@ Pie katras atbildes pasaki, vai to pārbaudīji ar kodu vai meklēšanu, vai atb
 </section>
 <section class="lab" id="lab-5a">
 <header><div class="meta"><span class="no">5A praktiskais darbs</span></div><h2>Trīs lietotnes, viens uzdevums</h2><p class="goal"><b>Mērķis:</b> e‑pasta melnraksts tavā Gmail, ko Claude salika no Drive un kalendāra.</p></header>
-<ol class="steps"><li><kbd class="ui">Customize → Connectors</kbd>: pieslēdz <b>Google Drive</b>, <b>Google Calendar</b> un <b>Gmail</b> → <kbd class="ui">Connect</kbd> → darba konts.</li><li>Jauna saruna: <kbd class="ui">+ → Connectors</kbd> → ieslēdz visus trīs. Ielīmē <b>1</b>.</li><li>Claude katram solim prasa atļauju. Izlasi, ko tas grib darīt, tad <kbd class="ui">Allow once</kbd>.</li><li>Atver Gmail → <b>Drafts</b>: melnraksts ir tur? <b>Nesūti.</b></li></ol>
+<ol class="steps"><li><kbd class="ui">Customize → Connectors</kbd>: pieslēdz <b>Google Drive</b>, <b>Google Calendar</b> un <b>Gmail</b> → <kbd class="ui">Connect</kbd> → darba konts.</li><li>Jauna saruna: <kbd class="ui">+ → Connectors</kbd> → ieslēdz visus trīs. Ielīmē <b>1</b>.</li><li>Ja Claude prasa atļauju, izlasi, ko tas grib darīt, tad <kbd class="ui">Allow once</kbd>.</li><li>Atver Gmail → <b>Drafts</b>: melnraksts ir tur? <b>Nesūti.</b></li></ol>
 <div class="prompt"><div class="ph"><span class="pl">1</span><span class="pt">Drive → Calendar → Gmail</span><span class="kind">Prompt</span><button type="button" class="copy" id="copy-lab-5a-0">Kopēt</button></div><pre>Gatavoju hakatona komandas sapulci. Manā Google Drive kopīgajā mapē “AI-lab” atrodi failus hakatona-fakti un sanaksmes-piezimes un izlasi tos. Paskaties manu kalendāru nākamajām 5 darba dienām un atrodi 2 brīvus pusstundas laikus. Tad Gmail izveido melnrakstu man pašam ar tematu “Hakatona sapulce”: abi laiki un 3 svarīgākie neizdarītie darbi no piezīmēm. Tikai melnraksts: neko nesūti un kalendārā neko nemaini.</pre></div>
 <div class="check">
-<h3>Pārbaudi</h3><ul><li>Cik reizes Claude prasīja atļauju?</li><li>Abi laiki tavā kalendārā tiešām ir brīvi?</li><li>Melnraksts ir <b>Drafts</b>, nevis <b>Sent</b>?</li></ul>
+<h3>Pārbaudi</h3><ul><li>Vai Claude prasīja atļauju? Cik reizes?</li><li>Abi laiki tavā kalendārā tiešām ir brīvi?</li><li>Melnraksts ir <b>Drafts</b>, nevis <b>Sent</b>?</li></ul>
 <p class="debrief"><b>Pārrunāsim:</b> Kuras lietotnes tu savā darbā savienotu: e‑pastu, kalendāru, CRM?</p>
 </div>
 <p class="extra">Claude piedāvā <b>nosūtīt</b>? Saki nē. Sūtīšana paliek cilvēkam.</p>
@@ -161,7 +161,7 @@ Pie katras atbildes pasaki, vai to pārbaudīji ar kodu vai meklēšanu, vai atb
 </section>
 <section class="lab" id="lab-5c">
 <header><div class="meta"><span class="no">5C praktiskais darbs</span></div><h2>Veidlapa, ko neviens negaidīja</h2><p class="goal"><b>Mērķis:</b> divi apstiprinājuma kodi no divām pavisam atšķirīgām veidlapām.</p></header>
-<ol class="steps"><li>Jauna saruna Claude lietotnē. Pievieno failu <b>dokumenti/komandas-dati.md</b> un ielīmē <b>1</b>.</li><li>Skaties, kā Claude atver lapu un raksta laukos. Lapai atļauju dod tikai šai reizei.</li><li>Claude parāda, ko ierakstījis. Pārbaudi un raksti “jā”. Pieraksti kodu.</li><li>Ielīmē <b>2</b>: tā pati komanda, cita veidlapa. Otrs kods?</li></ol>
+<ol class="steps"><li>Jauna saruna Claude lietotnē. Pievieno failu <b>dokumenti/komandas-dati.md</b> un ielīmē <b>1</b>.</li><li>Skaties, kā Claude atver lapu un raksta laukos. Atļauju lapai dod tikai šai reizei.</li><li>Claude parāda, ko ierakstījis. Pārbaudi un raksti “jā”. Pieraksti kodu.</li><li>Ielīmē <b>2</b>: tā pati komanda, cita veidlapa. Otrs kods?</li></ol>
 <div class="prompt"><div class="ph"><span class="pl">1</span><span class="pt">Pirmā veidlapa</span><span class="kind">Prompt</span><button type="button" class="copy" id="copy-lab-5c-0">Kopēt</button></div><pre>Pievienoju failu komandas-dati.md ar mūsu hakatona komandas datiem. Atver pārlūkā šo veidlapu un aizpildi to ar datiem no faila: https://vatp-bac.github.io/public/ai-lab/forma-1-komanda.html Raksti tikai to, kas ir failā. Ja veidlapa prasa ko tādu, kā failā nav, apstājies un pajautā man. Pirms spied iesniegšanas pogu, parādi, ko esi ierakstījis, un gaidi manu “jā”.</pre></div>
 <div class="prompt"><div class="ph"><span class="pl">2</span><span class="pt">Otrā veidlapa</span><span class="kind">Prompt</span><button type="button" class="copy" id="copy-lab-5c-1">Kopēt</button></div><pre>Tagad piesaki to pašu komandu nakts misijai šajā veidlapā: https://vatp-bac.github.io/public/ai-lab/forma-2-nakts-misija.html Noteikumi tie paši: tikai dati no faila, ja kā trūkst, pajautā man, un pirms iesniegšanas gaidi manu “jā”.</pre></div>
 <div class="check">
@@ -173,7 +173,7 @@ Pie katras atbildes pasaki, vai to pārbaudīji ar kodu vai meklēšanu, vai atb
 </section>
 <section class="lab" id="lab-6">
 <header><div class="meta"><span class="no">6. praktiskais darbs</span></div><h2>Izveido savu pirmo Skill</h2><p class="goal"><b>Mērķis:</b> Skill, kas ieslēdzas pats, kad iedod sanāksmes piezīmes.</p></header>
-<ol class="steps"><li>Ielīmē <b>1</b> un atbildi uz Claude jautājumiem. Claude pats ielādē <kbd class="ui">skill-creator</kbd>.</li><li>Kad Skill gatavs, pārbaudi, vai tas ir saglabāts: <kbd class="ui">Customize → Skills</kbd>.</li><li>Jaunā sarunā pievieno <b>dokumenti/sanaksmes-piezimes.txt</b> un ielīmē <b>2</b>. Skill nenosauc.</li></ol>
+<ol class="steps"><li>Ielīmē <b>1</b> un atbildi uz Claude jautājumiem. Claude pats ielādē <kbd class="ui">skill-creator</kbd>.</li><li>Kad Skill gatavs, kartītē atver <kbd class="ui">Content</kbd>, izlasi un spied <kbd class="ui">Save</kbd>. Pārbaudi: <kbd class="ui">Customize → Skills</kbd>.</li><li>Jaunā sarunā pievieno <b>dokumenti/sanaksmes-piezimes.txt</b> un ielīmē <b>2</b>. Skill nenosauc.</li></ol>
 <div class="prompt"><div class="ph"><span class="pl">1</span><span class="pt">Izveido Skill</span><span class="kind">Prompt</span><button type="button" class="copy" id="copy-lab-6-0">Kopēt</button></div><pre>Palīdzi man izveidot Skill “Sanāksme → uzdevumi”. Pēc katras hakatona komandas sanāksmes uzdevumi pazūd, tāpēc gribu, lai katru reizi notiek tas pats: 1) kopsavilkums 3 teikumos; 2) tabula: uzdevums | kas atbild (loma) | termiņš; ja termiņa vai atbildīgā nav, raksti “neskaidrs”; 3) īss e-pasta melnraksts dalībniekiem; 4) viss latviski. Vispirms uzdod man jautājumus, tad sagatavo Skill failu.</pre></div>
 <div class="prompt"><div class="ph"><span class="pl">2</span><span class="pt">Pārbaudi jaunā sarunā</span><span class="kind">Prompt</span><button type="button" class="copy" id="copy-lab-6-1">Kopēt</button></div><pre>Sakārto šīs piezīmes.</pre></div>
 <div class="check">
