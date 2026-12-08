@@ -71,8 +71,9 @@
   .scene {
     --z0: 1; --k: 1; --z: calc(var(--z0) * var(--k));
     --u: calc(min(1vh, .5625vw) / var(--z0));
-    --pad-x: calc(max(28px, 2.6vw) / var(--z));
-    --stage-w: calc(100vw / var(--z) - 2 * var(--pad-x));
+    /* The stage stays close to 16:9 and centred, whatever the window shape. */
+    --stage-w: min(calc((100vw - 2 * max(40px, 3.6vw)) / var(--z)), calc(var(--u) * 160 / var(--k)));
+    --pad-x: calc((100vw / var(--z) - var(--stage-w)) / 2);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; overflow: hidden; }
@@ -1040,7 +1041,7 @@
 
 
 
-<section class="scene" id="s-atskats-temps" data-stage="1" data-title="Kopš maija: modeļu relīzes">
+<section class="scene" id="s-atskats-temps" data-kmax="1.2" data-stage="1" data-title="Kopš maija: modeļu relīzes">
   <div class="kick">Atskats · kopš 1. moduļa</div>
   <h2>Kopš maija: <em>15 augsta līmeņa modeļu relīzes</em></h2>
   <p class="sub">Vidēji viens ik pēc divām nedēļām.</p>
@@ -1179,7 +1180,7 @@
 .lvb .brk-side .shot { --shot-h: calc(var(--u) * 11); }
 /* Science wall: six clippings, each with an honest status line */
 .wall.sci6 { --cols: 3; margin-top: calc(var(--u) * 2.4); gap: calc(var(--u) * 1.6) calc(var(--u) * 2.6); padding: 0 calc(var(--u) * .3); }
-.wall.sci6 .shot > img { aspect-ratio: 16 / 4.3; }
+.wall.sci6 .shot > img { aspect-ratio: 16 / 5; }
 .wall.sci6 > li { gap: calc(var(--u) * .4); }
 .wall.sci6 > li > .shot { margin-bottom: calc(var(--u) * .4); }
 .wall.sci6 h3 { display: block; }
@@ -1466,7 +1467,7 @@
 </section>
 
 <!-- ── N4 · Agents without brakes: they act with whatever access they have ─ -->
-<section class="scene" id="s-zinas-agenti" data-stage="2" data-title="Agents bez bremzēm">
+<section class="scene" id="s-zinas-agenti" data-kmax="1.08" data-stage="2" data-title="Agents bez bremzēm">
   <div class="kick"><svg class="i"><use href="#i-agent"/></svg>Kas notiek · Agents bez bremzēm</div>
   <h2>AI atstāja bez uzraudzības, <em>un tas sāka improvizēt</em></h2>
   <div class="cards c2">
@@ -1493,7 +1494,7 @@
 </section>
 
 <!-- ── H1 · In a test, AI broke out and hacked real companies ─────────────── -->
-<section class="scene" id="s-zinas-izlauzas" data-stage="2" data-title="AI izlaužas no testa">
+<section class="scene" id="s-zinas-izlauzas" data-kmax="1.08" data-stage="2" data-title="AI izlaužas no testa">
   <div class="kick"><svg class="i"><use href="#i-warn"/></svg>Kas notiek · AI palaists brīvībā</div>
   <h2>Testa laikā AI Agents izlauzās <em>un uzlauza īstu uzņēmumu</em></h2>
   <div class="brk">
@@ -1616,7 +1617,7 @@
 
 
 <!-- ── N7 · Problems nobody could solve ─────────────────────────────────── -->
-<section class="scene" id="s-zinas-fantastika" data-kmax="1" data-stage="2" data-title="Neatrisināmais, atrisināts">
+<section class="scene" id="s-zinas-fantastika" data-stage="2" data-title="Neatrisināmais, atrisināts">
   <div class="kick"><svg class="i"><use href="#i-spark"/></svg>Kas notiek · zinātne, maijs → oktobris</div>
   <h2>AI atrisina, <em>ko cilvēki nespēja 80 gadus</em></h2>
   <ol class="wall sci6">
@@ -3541,40 +3542,40 @@ Pie katras atbildes pasaki, vai to pārbaudīji ar kodu vai meklēšanu, vai atb
   }
 
   /* ── Big-screen fit: zoom each slide as far as its content allows ── */
-  function sceneFits(s) {
-    const pr = s.getBoundingClientRect(), cs = getComputedStyle(s);
-    const f = pr.height / s.offsetHeight || 1;   /* rect units per CSS px, whichever way the browser reports zoomed rects */
-    const avail = pr.height - (parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) * f;
-    const left = pr.left + parseFloat(cs.paddingLeft) * f, right = pr.right - parseFloat(cs.paddingRight) * f;
+  /* Measured with offset* (layout px, unaffected by zoom and by the entrance transforms), so it is safe to call at any time. */
+  const clipped = (s) => Array.from(s.querySelectorAll('*')).filter((el) => el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX !== 'visible');
+  function sceneFits(s, ignore) {
+    const cs = getComputedStyle(s);
+    const padL = parseFloat(cs.paddingLeft), padR = parseFloat(cs.paddingRight);
+    const avail = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     let top = Infinity, bottom = -Infinity;
     for (const c of s.children) {
       const pos = getComputedStyle(c).position;
-      if (pos === 'absolute' || pos === 'fixed') continue;
-      const r = c.getBoundingClientRect();
-      if (!r.height) continue;
-      if (r.left < left - 1.5 || r.right > right + 1.5) return false;
-      top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom);
+      if (pos === 'absolute' || pos === 'fixed' || !c.offsetHeight) continue;
+      if (c.offsetLeft < padL - 1 || c.offsetLeft + c.offsetWidth > s.clientWidth - padR + 1) return false;
+      top = Math.min(top, c.offsetTop); bottom = Math.max(bottom, c.offsetTop + c.offsetHeight);
     }
-    if (bottom - top > avail - 2 * f) return false;
-    for (const el of s.querySelectorAll('*')) {
-      if (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX !== 'visible') return false;
-    }
-    return true;
+    if (bottom - top > avail * 0.96) return false;
+    /* Boxes that clip their content by design (cropped screenshots) do so at every size; only new clipping counts. */
+    return clipped(s).every((el) => ignore.has(el));
+  }
+  function fitScene(s) {
+    const z0 = Math.max(1, Math.min(innerWidth / 1920, innerHeight / 1080));
+    const rz = Math.max(1, Math.min(innerWidth / 1600, innerHeight / 900));
+    s.style.setProperty('--rail-h', `${64 * rz}px`);
+    const set = (k) => { s.style.setProperty('--z0', z0); s.style.setProperty('--k', k); s.style.zoom = z0 * k; };
+    let lo = 0.8, hi = parseFloat(s.dataset.kmax || 1.45);
+    set(lo);
+    const ignore = new Set(clipped(s));
+    set(hi);
+    if (sceneFits(s, ignore)) lo = hi;
+    else for (let n = 0; n < 7; n++) { const mid = (lo + hi) / 2; set(mid); if (sceneFits(s, ignore)) lo = mid; else hi = mid; }
+    set(Math.floor(lo * 100) / 100);
   }
   function fitScenes() {
-    const z0 = Math.max(1, Math.min(innerWidth / 1920, innerHeight / 1080));
     /* The rail grows with the screen too; scenes start below its real height. */
-    const rz = Math.max(1, Math.min(innerWidth / 1600, innerHeight / 900));
-    document.documentElement.style.setProperty('--rz', rz);
-    for (const s of scenes) {
-      s.style.setProperty('--rail-h', `${64 * rz}px`);
-      const set = (k) => { s.style.setProperty('--z0', z0); s.style.setProperty('--k', k); s.style.zoom = z0 * k; };
-      let lo = 1, hi = parseFloat(s.dataset.kmax || 1.5);
-      set(hi);
-      if (sceneFits(s)) lo = hi;
-      else for (let n = 0; n < 7; n++) { const mid = (lo + hi) / 2; set(mid); if (sceneFits(s)) lo = mid; else hi = mid; }
-      set(Math.max(1, Math.floor(lo * 98) / 100));
-    }
+    document.documentElement.style.setProperty('--rz', Math.max(1, Math.min(innerWidth / 1600, innerHeight / 900)));
+    scenes.forEach(fitScene);
   }
   let fitTimer = 0;
   addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitScenes, 120); });
@@ -3596,6 +3597,7 @@ Pie katras atbildes pasaki, vai to pārbaudīji ar kodu vai meklēšanu, vai atb
     scenes.forEach((s, k) => s.classList.toggle('on', k === i));
     current = i;
     const s = scenes[i];
+    fitScene(s);   /* again here: web fonts or images may have arrived since the first pass */
     setRail(stageOf(s));
     $('count').textContent = (i + 1) + ' / ' + scenes.length;
     $('progress').style.width = ((i + 1) / scenes.length * 100) + '%';
@@ -3666,7 +3668,8 @@ Pie katras atbildes pasaki, vai to pārbaudīji ar kodu vai meklēšanu, vai atb
   }, { passive: true });
   addEventListener('hashchange', () => { const i = indexFromHash(); if (i !== null && i !== current) go(i); });
   addEventListener('resize', () => { if (scenes.length) setRail(stageOf(scenes[current])); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitScenes(); if (scenes.length) setRail(stageOf(scenes[current])); });
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(() => { fitScenes(); if (scenes.length) setRail(stageOf(scenes[current])); }); document.fonts.addEventListener('loadingdone', fitScenes); }
+  addEventListener('load', fitScenes);
 
   buildOverview();
   const start = indexFromHash();
