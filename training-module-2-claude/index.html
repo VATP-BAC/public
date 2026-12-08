@@ -66,6 +66,14 @@
     --r: clamp(14px, calc(var(--u) * 2), 22px);
     --pad-card: calc(var(--u) * 2.4);
   }
+  /* Big-screen fit. Every slide is zoomed until its content fills the screen (fitScenes() sets --k per slide).
+     --z0 keeps a viewport larger than 1920×1080 looking like a scaled-up 1080p one, so px caps do not shrink text there. */
+  .scene {
+    --z0: 1; --k: 1; --z: calc(var(--z0) * var(--k));
+    --u: calc(min(1vh, .5625vw) / var(--z0));
+    --pad-x: calc(max(28px, 2.6vw) / var(--z));
+    --stage-w: calc(100vw / var(--z) - 2 * var(--pad-x));
+  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; overflow: hidden; }
   body {
@@ -93,7 +101,7 @@
 
   /* ── Journey rail ─────────────────────────────────────────── */
   .rail {
-    position: fixed; top: 0; left: 0; right: 0; height: var(--rail-h); z-index: 8;
+    position: fixed; top: 0; left: 0; width: calc(100vw / var(--rz, 1)); height: 64px; zoom: var(--rz, 1); z-index: 8;
     display: flex; align-items: center; gap: 28px; padding: 0 32px;
   }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .12em; font-size: 13px; white-space: nowrap; text-transform: uppercase; }
@@ -118,7 +126,7 @@
 
   /* ── Scenes ───────────────────────────────────────────────── */
   .scene {
-    position: fixed; inset: var(--rail-h) 0 0 0; z-index: 4; display: flex; flex-direction: column; justify-content: center;
+    position: fixed; top: calc(var(--rail-h) / var(--z)); left: 0; width: calc(100vw / var(--z)); height: calc((100vh - var(--rail-h)) / var(--z)); zoom: var(--z); z-index: 4; display: flex; flex-direction: column; justify-content: center;
     padding: var(--pad-top) var(--pad-x) var(--pad-bot); overflow: hidden;
     opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .7s var(--ease), visibility 0s linear .7s;
   }
@@ -873,11 +881,11 @@
   #s-ievads-kapec-claude .row { margin-top: calc(var(--u) * 2.4); }
 
   /* Pace: release dots on a May–November axis, one lane per lab */
-  .pace { position: relative; margin-top: calc(var(--u) * 3.4); display: grid; gap: calc(var(--u) * 1.2); padding-left: calc(var(--u) * 17); }
+  .pace { position: relative; margin-top: calc(var(--u) * 3.4); display: grid; gap: calc(var(--u) * 1.2); padding-left: calc(var(--u) * 18.5); }
   .pace-months { position: relative; height: calc(var(--u) * 2.6); font-size: var(--fs-sm); letter-spacing: .12em; text-transform: uppercase; font-weight: 800; color: var(--cream-faint); }
   .pace-months span { position: absolute; top: 0; padding-left: .6em; border-left: 1px solid var(--line-2); height: calc(var(--u) * 30); }
   .pace-lane { position: relative; height: calc(var(--u) * 9); }
-  .pace-name { position: absolute; left: calc(var(--u) * -17); top: 50%; translate: 0 -50%; width: calc(var(--u) * 16.5); white-space: nowrap; font-size: var(--fs-h3); font-weight: 800; display: flex; align-items: baseline; gap: .5em; }
+  .pace-name { position: absolute; left: calc(var(--u) * -18.5); top: 50%; translate: 0 -50%; width: calc(var(--u) * 18); white-space: nowrap; font-size: var(--fs-h3); font-weight: 800; display: flex; align-items: baseline; gap: .5em; }
   .pace-name small { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 1.5em; color: var(--mint-hi); }
   .pace-track { position: absolute; inset: 50% 0 auto 0; height: 2px; background: var(--line-2); }
   .pace-dot { position: absolute; top: 0; }
@@ -1118,7 +1126,7 @@
 .heist { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); margin-top: calc(var(--u) * 2.4); align-items: start; }
 .heist .shot { --shot-h: calc(var(--u) * 27); }
 .chain { display: grid; gap: calc(var(--u) * 1); counter-reset: none; }
-.chain li { display: grid; grid-template-columns: calc(var(--u) * 12) minmax(0, 1fr); gap: calc(var(--u) * 1.6); padding: calc(var(--u) * .9) 0; border-bottom: 1px dashed var(--line-2); font-size: var(--fs-body); line-height: 1.38; color: var(--cream-dim); }
+.chain li { display: grid; grid-template-columns: calc(var(--u) * 13.5) minmax(0, 1fr); gap: calc(var(--u) * 1.6); padding: calc(var(--u) * .9) 0; border-bottom: 1px dashed var(--line-2); font-size: var(--fs-body); line-height: 1.38; color: var(--cream-dim); }
 .chain li > b { color: var(--mint); font-weight: 800; }
 .chain li.hit { border-bottom: 0; color: var(--cream); } .chain li.hit > b, .chain li.hit span b { color: var(--warm-hi); }
 .heist .fine { margin-top: calc(var(--u) * 1); font-size: var(--fs-sm); color: var(--cream-faint); }
@@ -1171,7 +1179,7 @@
 .lvb .brk-side .shot { --shot-h: calc(var(--u) * 11); }
 /* Science wall: six clippings, each with an honest status line */
 .wall.sci6 { --cols: 3; margin-top: calc(var(--u) * 2.4); gap: calc(var(--u) * 1.6) calc(var(--u) * 2.6); padding: 0 calc(var(--u) * .3); }
-.wall.sci6 .shot > img { aspect-ratio: 16 / 5.4; }
+.wall.sci6 .shot > img { aspect-ratio: 16 / 4.3; }
 .wall.sci6 > li { gap: calc(var(--u) * .4); }
 .wall.sci6 > li > .shot { margin-bottom: calc(var(--u) * .4); }
 .wall.sci6 h3 { display: block; }
@@ -1608,7 +1616,7 @@
 
 
 <!-- ── N7 · Problems nobody could solve ─────────────────────────────────── -->
-<section class="scene" id="s-zinas-fantastika" data-stage="2" data-title="Neatrisināmais, atrisināts">
+<section class="scene" id="s-zinas-fantastika" data-kmax="1" data-stage="2" data-title="Neatrisināmais, atrisināts">
   <div class="kick"><svg class="i"><use href="#i-spark"/></svg>Kas notiek · zinātne, maijs → oktobris</div>
   <h2>AI atrisina, <em>ko cilvēki nespēja 80 gadus</em></h2>
   <ol class="wall sci6">
@@ -2553,6 +2561,15 @@ Tabulu izveido arī kā .xlsx failu.</div></div>
   #s-p47-prasmes .sk-ex b { font-size: var(--fs-body); color: var(--cream); }
   #s-p47-prasmes .sk-ex span { font-size: var(--fs-sm); color: var(--cream-dim); line-height: 1.3; }
   #s-p47-prasmes .note { margin-top: calc(var(--u) * 2); }
+
+/* Radar recap: one card per ladder step, plus the human check */
+#s-p47-radars-pakapieni .rmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); margin-top: var(--mt); }
+#s-p47-radars-pakapieni .rmap > div { border: 1px solid var(--line-2); border-radius: var(--r); padding: var(--pad-card); background: rgba(246,239,227,.04); display: grid; gap: calc(var(--u) * .9); align-content: start; }
+#s-p47-radars-pakapieni .rmap .k { font-family: 'Instrument Serif', Georgia, serif; font-size: var(--fs-serif-m); color: var(--mint); line-height: 1; }
+#s-p47-radars-pakapieni .rmap h3 { font-size: var(--fs-h3); color: var(--cream); }
+#s-p47-radars-pakapieni .rmap p { font-size: var(--fs-body); color: var(--cream-dim); line-height: 1.38; }
+#s-p47-radars-pakapieni .rmap > .human { border-color: rgba(230,182,92,.6); background: rgba(230,182,92,.08); }
+#s-p47-radars-pakapieni .rmap > .human .k, #s-p47-radars-pakapieni .rmap > .human h3 { color: var(--sun-hi); }
 </style>
 
 <!-- ═══ 4. pakāpiens · Tools (idea + where the tool step shows) ═══ -->
@@ -3107,6 +3124,22 @@ Pie katras atbildes pasaki, vai to pārbaudīji ar kodu vai meklēšanu, vai atb
   <p class="src foot"><a href="https://support.claude.com/en/articles/13364135-use-claude-cowork-safely" target="_blank" rel="noopener">Claude Help · drošs darbs · skatīts 01.12.2026</a></p>
 </section>
 
+<section class="scene" id="s-p47-radars-pakapieni" data-stage="5" data-title="Iepirkumu radars pa pakāpieniem">
+  <div class="kick">Piemērs no mūsu darba · visi 7 pakāpieni</div>
+  <h2>VATP iepirkumu radars: <em>kurš pakāpiens ko dara</em></h2>
+  <div class="rmap">
+    <div><span class="k">1</span><h3>Prompts</h3><p>Uzdevums: ko meklēt un ko ierakstīt tabulā.</p></div>
+    <div><span class="k">2</span><h3>Context</h3><p>Kas ir VATP un kādi konkursi mums der.</p></div>
+    <div><span class="k">3</span><h3>Memory</h3><p>Ko kolēģi atzīmējuši iepriekš.</p></div>
+    <div><span class="k">4</span><h3>Tools</h3><p>Meklē internetā un atver nolikumus.</p></div>
+    <div><span class="k">5</span><h3>Connectors</h3><p>Raksta rindas Google Sheets tabulā.</p></div>
+    <div><span class="k">6</span><h3>Skills</h3><p>Pierakstīta kārtība, kā izvērtēt konkursu.</p></div>
+    <div><span class="k">7</span><h3>Agents</h3><p>Ieplānots uzdevums katru rītu, bez cilvēka.</p></div>
+    <div class="human"><span class="k">✓</span><h3>Cilvēks pārbauda</h3><p>Kolēģi katru rindu atzīmē “der” vai “neder”.</p></div>
+  </div>
+  <p class="src foot"><span>VATP iekšējais rīks · 12.2026</span></p>
+</section>
+
 <!-- ═══ 06-close.html ═══ -->
 <style>
   /* ── s-beigas-atbildiba: you → agent → the outside world; responsibility stays with you ── */
@@ -3507,6 +3540,45 @@ Pie katras atbildes pasaki, vai to pārbaudīji ar kodu vai meklēšanu, vai atb
     }
   }
 
+  /* ── Big-screen fit: zoom each slide as far as its content allows ── */
+  function sceneFits(s) {
+    const pr = s.getBoundingClientRect(), cs = getComputedStyle(s);
+    const f = pr.height / s.offsetHeight || 1;   /* rect units per CSS px, whichever way the browser reports zoomed rects */
+    const avail = pr.height - (parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) * f;
+    const left = pr.left + parseFloat(cs.paddingLeft) * f, right = pr.right - parseFloat(cs.paddingRight) * f;
+    let top = Infinity, bottom = -Infinity;
+    for (const c of s.children) {
+      const pos = getComputedStyle(c).position;
+      if (pos === 'absolute' || pos === 'fixed') continue;
+      const r = c.getBoundingClientRect();
+      if (!r.height) continue;
+      if (r.left < left - 1.5 || r.right > right + 1.5) return false;
+      top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom);
+    }
+    if (bottom - top > avail - 2 * f) return false;
+    for (const el of s.querySelectorAll('*')) {
+      if (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX !== 'visible') return false;
+    }
+    return true;
+  }
+  function fitScenes() {
+    const z0 = Math.max(1, Math.min(innerWidth / 1920, innerHeight / 1080));
+    /* The rail grows with the screen too; scenes start below its real height. */
+    const rz = Math.max(1, Math.min(innerWidth / 1600, innerHeight / 900));
+    document.documentElement.style.setProperty('--rz', rz);
+    for (const s of scenes) {
+      s.style.setProperty('--rail-h', `${64 * rz}px`);
+      const set = (k) => { s.style.setProperty('--z0', z0); s.style.setProperty('--k', k); s.style.zoom = z0 * k; };
+      let lo = 1, hi = parseFloat(s.dataset.kmax || 1.5);
+      set(hi);
+      if (sceneFits(s)) lo = hi;
+      else for (let n = 0; n < 7; n++) { const mid = (lo + hi) / 2; set(mid); if (sceneFits(s)) lo = mid; else hi = mid; }
+      set(Math.max(1, Math.floor(lo * 98) / 100));
+    }
+  }
+  let fitTimer = 0;
+  addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitScenes, 120); });
+
   /* ── Navigation ── */
   function indexFromHash() {
     const h = decodeURIComponent(location.hash.slice(1));
@@ -3594,7 +3666,7 @@ Pie katras atbildes pasaki, vai to pārbaudīji ar kodu vai meklēšanu, vai atb
   }, { passive: true });
   addEventListener('hashchange', () => { const i = indexFromHash(); if (i !== null && i !== current) go(i); });
   addEventListener('resize', () => { if (scenes.length) setRail(stageOf(scenes[current])); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (scenes.length) setRail(stageOf(scenes[current])); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitScenes(); if (scenes.length) setRail(stageOf(scenes[current])); });
 
   buildOverview();
   const start = indexFromHash();
