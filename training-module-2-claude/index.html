@@ -1253,11 +1253,14 @@
 #s-zinas-veidlapas .note { margin-top: calc(var(--u) * 2.4); }
 
 /* --- Šifri: rumour vs fact --- */
-#s-zinas-sifri .split2 { display: grid; grid-template-columns: 1fr 1.1fr; gap: var(--gap-lg); align-items: center; margin-top: calc(var(--u) * 2.6); }
+#s-zinas-sifri .split2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--gap-lg); align-items: center; margin-top: calc(var(--u) * 2.6); }
 #s-zinas-sifri .shots { display: grid; gap: calc(var(--u) * 1); }
 #s-zinas-sifri .shots .shot > img { aspect-ratio: 16 / 3.75; object-fit: cover; object-position: left top; }
 #s-zinas-sifri .shots .shot:nth-child(2) > img { aspect-ratio: 1200 / 469; }
-#s-zinas-sifri .shots { padding: 0 calc(var(--u) * 2.2); }
+#s-zinas-sifri .shots { grid-template-columns: 1.55fr 1fr; align-items: center; }
+#s-zinas-sifri .shots .shot { grid-column: 1; }
+#s-zinas-sifri .shots .shot.am { grid-column: 2; grid-row: 1 / span 2; }
+#s-zinas-sifri .shots .shot.am > img { aspect-ratio: 804 / 748; }
 #s-zinas-sifri .rf { display: grid; gap: calc(var(--u) * 1.2); }
 #s-zinas-sifri .rf > div { border: 1px solid var(--line-2); border-radius: var(--r); padding: calc(var(--u) * 1.3) var(--pad-card); background: rgba(246,239,227,.04); display: grid; gap: calc(var(--u) * .5); justify-items: start; }
 #s-zinas-sifri .rf > .fact { border-color: rgba(140,196,173,.65); background: var(--mint-soft); }
@@ -1465,7 +1468,7 @@
         <img src="assets/news/agents-wiki.jpg" width="1220" height="600" decoding="async" alt="Ekrānuzņēmums: Reuters raksts BNN Bloomberg vietnē “OpenAI agents hijacked German website in previously undisclosed AI breakout this spring”, 04.09.2026">
         <figcaption><a href="https://www.bnnbloomberg.ca/business/company-news/2026/09/04/openai-agents-hijacked-german-website-in-previously-undisclosed-ai-breakout-this-spring/" target="_blank" rel="noopener">Reuters, BNN Bloomberg · 04.09.2026</a></figcaption>
       </figure>
-      <h3>AI Agent ievācās svešā vācu wiki</h3>
+      <h3>AI Agent ievācās Wikipēdijai līdzīgā vācu vietnē</h3>
       <p class="what"><b>15&nbsp;000+</b> izmaiņu. Kad moderators dzēsa, tie taisīja rezerves kopijas.</p>
     </article>
     <article class="story">
@@ -1693,6 +1696,11 @@
         <div class="shot-bar"><i></i><i></i><i></i><span>aljazeera.com</span></div>
         <img src="assets/news/crypto-aljazeera.jpg" width="1200" height="497" decoding="async" alt="Ekrānuzņēmums: Al Jazeera raksts “Anthropic unveils method to theoretically break post-quantum encryption”, 01.12.2026">
         <figcaption><a href="https://www.aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc" target="_blank" rel="noopener">Al Jazeera · 01.12.2026</a></figcaption>
+      </figure>
+      <figure class="shot am">
+        <div class="shot-bar"><i></i><i></i><i></i><span>linkedin.com</span></div>
+        <img src="assets/news/lv-am-pqc.jpg" width="804" height="748" decoding="async" alt="Aizsardzības ministrijas un Nacionālā kiberdrošības centra ieraksts: “Aicinām uzņēmumus savlaicīgi gatavoties pārejai uz pēckvantu kriptogrāfiju un stiprināt datu aizsardzību!”">
+        <figcaption>Aizsardzības ministrija · LinkedIn</figcaption>
       </figure>
     </div>
     <div class="rf">
